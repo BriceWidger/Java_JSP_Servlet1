@@ -75,7 +75,6 @@ div {
       <a href="AddRecords"><em>-Add Records-</em></a>
       <a href="Form"><em>-Form-</em></a>
       <a href="ViewRecords"><em>-View Records-</em></a>
-      <a href="DropTables"><em>-Drop Tables-</em></a>
     
  </center>
       
