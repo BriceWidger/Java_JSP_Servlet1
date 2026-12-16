@@ -90,9 +90,9 @@ div {
           </tr>
           <c:forEach var="res" items="${results}">
             <tr>
-              <td>${res.get(0)}</td>
-              <td>${res.get(1)}</td>
-              <td>${res.get(2)}</td>            
+              <td><c:out value="${res.get(0)}" /></td>
+              <td><c:out value="${res.get(1)}" /></td>
+              <td><c:out value="${res.get(2)}" /></td>
             </tr>
           </c:forEach>
         </table>

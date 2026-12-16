@@ -8,7 +8,8 @@ Murach's Java Servlets and JSP (3rd Edition)
 probably a hundred web pages (too much to list)
 */
 
-import java.sql.Statement;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
 import java.sql.Connection;
 import java.sql.Driver;
 import java.sql.DriverManager;
@@ -47,15 +48,16 @@ public class JavaBean
     public void add2DB() {
         try {
             DriverManager.registerDriver((Driver)new OracleDriver());
-            final Connection con = DriverManager.getConnection("jdbc:oracle:thin:@localhost:1521:XE", "student1", "pass");
-            final Statement stmt = con.createStatement();
-            final String queryString = "INSERT INTO CUSTOMER VALUES ('" + this.fname + "', '" + this.lname + "', '" + this.country + "')";
-            stmt.executeUpdate(queryString);
-            stmt.close();
-            con.close();
+            try (Connection con = DriverManager.getConnection("jdbc:oracle:thin:@localhost:1521:XE", "student1", "pass");
+                 PreparedStatement stmt = con.prepareStatement("INSERT INTO CUSTOMER VALUES (?, ?, ?)")) {
+                stmt.setString(1, this.fname);
+                stmt.setString(2, this.lname);
+                stmt.setString(3, this.country);
+                stmt.executeUpdate();
+            }
         }
-        catch (Exception var4) {
-            var4.printStackTrace();
+        catch (SQLException e) {
+            throw new IllegalStateException("Unable to insert customer record", e);
         }
     }
 }
